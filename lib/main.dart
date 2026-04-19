@@ -1,25 +1,23 @@
-import 'package:banawit/banawit_app.dart';
-import 'package:banawit/features/budget/cubit/budget_cubit.dart';
-import 'package:banawit/features/categories/cubit/categories_cubit.dart';
-import 'package:banawit/features/expenses/cubit/expenses_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:hive/hive.dart';
-// import 'package:hive_flutter/hive_flutter.dart';
-
-// void main() {
-//   runApp(BanawitApp());
-// }
+import 'seb7a_cubit/seb7a_cubit.dart';
+import 'screens/seb7a_screen.dart';
 
 void main() {
-  runApp(
-    MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => CategoriesCubit()),
-        BlocProvider(create: (_) => BudgetBloc()),
-        BlocProvider(create: (_) => ExpenseCubit()),
-      ],
-      child: const BanawitApp(),
-    ),
-  );
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+     home: BlocProvider(
+      create: (context) => Seb7aCubit(), 
+      child:  Seb7aScreen(),
+      ),
+    );
+  }
 }
